@@ -1,0 +1,107 @@
+/* 이미지 리뉴얼 (2026-12): 배경, 아이콘, 라벨 벽, 제작 실적 브랜드 띠 */
+.ico { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #e6f1fa; color: var(--navy); margin-bottom: 12px; }
+.ico svg { width: 34px; height: 34px; }
+.trust-item .ico { width: 40px; height: 40px; border-radius: 11px; margin-bottom: 10px; }
+.trust-item .ico svg { width: 26px; height: 26px; }
+.trust-item::before { display: none; }
+.step { position: relative; border-top-width: 2px; background: #fff; }
+.step::before { position: absolute; right: 16px; top: 14px; font-size: 15px; color: var(--blue); margin: 0; }
+.product { position: relative; }
+.product .ico { position: absolute; right: 18px; bottom: 18px; z-index: 2; background: #fff; box-shadow: 0 6px 16px rgba(16,40,60,.14); width: 48px; height: 48px; }
+.product .ico svg { width: 30px; height: 30px; color: var(--blue-dark); }
+.value .ico { display: grid; }
+.bg-navy { background: var(--navy) url(../img/bg/navy-bg.webp) center / cover no-repeat; }
+.cta-band { background: var(--blue) url(../img/bg/cta-bg.webp) right center / cover no-repeat; padding: 72px 0; }
+.cta-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta-band .btn.btn-ghost { background: transparent; color: #fff; }
+.page-hero { background: var(--sky) url(../img/bg/page-banner.webp) right center / cover no-repeat; }
+.page-hero.dots::before { display: none; }
+.flow li { border-left: 0; border-top: 4px solid var(--blue); }
+.flow li .ico { float: right; margin: 0 0 4px 10px; }
+@media (max-width: 640px) {
+  .ico { width: 40px; height: 40px; border-radius: 11px; }
+  .ico svg { width: 26px; height: 26px; }
+  .step .ico { grid-row: span 2; margin: 0 }
+  .step::before { display: none; }
+}
+
+/* 첫 화면 라벨 이야기: 5장면이 7초마다 바뀜 */
+.hero.has-story { background: #0b1a26; overflow: hidden; min-height: min(86vh, 780px); display: flex; align-items: center; }
+.has-story > .wrap { position: relative; z-index: 2; width: 100%; }
+/* 글 영역의 빈 곳이 뒤의 멈춤 버튼을 덮지 않게 함 */
+.has-story > .wrap { pointer-events: none; }
+.has-story .hero-copy > * { pointer-events: auto; }
+.has-story .hero-copy { padding: 96px 0 168px; }
+.has-story h1, .has-story p { color: #fff; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+.has-story p { color: rgba(255,255,255,.88); }
+.story-line { min-height: 1.5em; margin: 0 0 14px !important; font-size: 19px !important; font-weight: 600; color: #9fd3f2 !important; transition: opacity .6s, translate .6s; }
+.story-line.out { opacity: 0; translate: 0 8px; }
+.has-story h1 { margin-bottom: 6px; }
+.has-story .tagline { margin: 0 0 22px; font-size: 15px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.has-story .btn-line { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.7); }
+.has-story .btn-line:hover { background: #fff; color: var(--navy); }
+.story { position: absolute; inset: 0; z-index: 1; }
+.story::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(8,22,34,.78) 0%, rgba(8,22,34,.45) 42%, rgba(8,22,34,0) 70%), linear-gradient(0deg, rgba(8,22,34,.55), rgba(8,22,34,0) 30%); }
+/* 예시(층 분리 패럴랙스)처럼: 배경·중간·앞 3층이 마우스를 따라 서로 다른 거리만큼 움직여 깊이감을 냄.
+   transform 은 마우스, translate·scale 속성은 등장 애니메이션이 맡아 서로 겹치지 않음 */
+.scene { position: absolute; inset: -3%; margin: 0; opacity: 0; transition: opacity 1.4s ease; }
+.scene.on { opacity: 1; }
+.ly { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; transition: transform .9s ease-out; }
+.bg { transform: translate(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * -8px)); }
+.mid { transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 8px)); }
+.fg { transform: translate(calc(var(--mx, 0) * 32px), calc(var(--my, 0) * 18px)); }
+.scene.on .bg { animation: ly-bg 7.5s ease-out both; }
+.scene.on .mid { animation: ly-in 1.8s .6s cubic-bezier(.2,.7,.2,1) both, ly-float 6s 2.4s ease-in-out infinite; }
+.scene.on .fg { animation: ly-in 1.3s .15s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes ly-bg { from { scale: 1.16; } to { scale: 1; } }
+@keyframes ly-in { from { translate: 0 80px; opacity: 0; } }
+@keyframes ly-float { 50% { translate: 0 -12px; } }
+.story.paused .ly { animation-play-state: paused; }
+/* 택배 장면: 운송장이 문구·숫자 칸에 가리지 않게 사진을 줄여 오른쪽 위에 붙이고 가장자리는 어둡게 흐림 */
+@media (min-width: 1001px) {
+  .scene.shift .ly { inset: 0 0 auto auto; width: auto; height: calc(100% - 150px); aspect-ratio: 1672 / 941; -webkit-mask-image: linear-gradient(0deg, transparent, #000 5%); mask-image: linear-gradient(0deg, transparent, #000 5%); }
+  .scene.shift .bg { -webkit-mask-image: linear-gradient(0deg, transparent, #000 12%), linear-gradient(90deg, transparent, #000 16%); -webkit-mask-composite: source-in; mask-image: linear-gradient(0deg, transparent, #000 12%), linear-gradient(90deg, transparent, #000 16%); mask-composite: intersect; }
+}
+.story-toggle { position: absolute; z-index: 3; right: 5%; bottom: 68px; font: inherit; font-size: 13px; font-weight: 700; color: #fff; background: rgba(0,0,0,.25); border: 1.5px solid rgba(255,255,255,.6); border-radius: 999px; padding: 4px 14px; cursor: pointer; }
+.story-toggle:hover { background: rgba(0,0,0,.45); }
+.story-toggle:focus-visible { outline: 3px solid rgba(255,255,255,.6); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .has-story .hero-copy { padding: 56px 0 150px; }
+  .story::after { background: linear-gradient(0deg, rgba(8,22,34,.8), rgba(8,22,34,.35) 60%, rgba(8,22,34,.5)); }
+  .story-toggle { right: 20px; bottom: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .ly { animation: none !important; transform: none; } }
+
+/* 제작 실적 브랜드 띠 */
+.brands { padding: 64px 0 8px; }
+.brands-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.brands-head h2 { margin: 0; font-size: 22px; }
+.brands-head p { margin: 0; color: var(--muted); font-size: 15px; }
+.marquee-toggle { margin-left: auto; font: inherit; font-size: 14px; font-weight: 700; color: var(--navy); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.marquee-toggle:hover { border-color: var(--blue); color: var(--blue); }
+.marquee-toggle:focus-visible { outline: 3px solid rgba(0,112,192,.35); outline-offset: 2px; }
+.marquee { display: flex; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0 14px; flex: none; animation: brands 50s linear infinite; }
+.marquee:hover ul, .marquee.paused ul { animation-play-state: paused; }
+.marquee li { flex: none; height: 140px; display: grid; place-items: center; background: #fff; border-radius: 14px; padding: 12px 18px; box-shadow: 0 4px 14px rgba(16,40,60,.06); transition: transform .25s; }
+.marquee img { height: 116px; width: auto; }
+.marquee li:hover { transform: translateY(-4px) scale(1.04); }
+@keyframes brands { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee ul { animation: none; } .marquee ul[aria-hidden] { display: none; } .marquee-toggle { display: none; } }
+
+/* 회사소개 기계 사진: 파란 톤 사진 + 뒤에 어긋난 하늘색 면 (스티커 기울임 대신) */
+.photo-sticker { position: relative; padding: 0; background: none; box-shadow: none; transform: none; }
+.photo-sticker::before { content: ''; position: absolute; inset: 18px -18px -18px 18px; background: var(--sky); border-radius: 22px; z-index: 0; }
+.photo-sticker img { position: relative; z-index: 1; border-radius: 20px; box-shadow: 0 12px 30px rgba(16, 40, 60, 0.18); }
+@media (max-width: 760px) { .photo-sticker::before { inset: 10px -10px -10px 10px; } }
+
+/* 브랜드 선언문: 스크롤하면 문단이 하나씩 떠오름 (JS 가 armed 를 붙일 때만 숨김) */
+.manifesto { background: var(--navy); color: #c8d8e4; text-align: center; padding: 120px 0; }
+.manifesto p { font-size: 20px; line-height: 1.8; margin: 0 0 44px; }
+.manifesto .mf-q { font-size: 26px; font-weight: 700; color: #fff; }
+.manifesto h2 { font-size: 40px; color: #fff; margin: 64px 0 24px; }
+.mf-sign { display: inline-flex; flex-direction: column; align-items: center; gap: 12px; }
+.mf-sign span { font-size: 14px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: #7cc8ee; }
+.manifesto.armed .reveal { opacity: 0; translate: 0 28px; transition: opacity 1s ease, translate 1s cubic-bezier(.2,.7,.2,1); }
+.manifesto.armed .reveal.in { opacity: 1; translate: 0 0; }
+@media (max-width: 760px) { .manifesto { padding: 80px 0; } .manifesto p { font-size: 16px; margin-bottom: 32px; } .manifesto .mf-q { font-size: 20px; } .manifesto h2 { font-size: 28px; } .story-line { font-size: 16px !important; } }
