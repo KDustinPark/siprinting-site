@@ -296,6 +296,8 @@ textarea { min-height: 120px; resize: vertical; }
 .size-row input { flex: 1; min-width: 0; }
 .file-note { background: var(--paper); border: 2px dashed #c7cbd4; border-radius: 12px; padding: 16px; font-size: 14px; color: var(--muted); }
 .file-note b { color: var(--ink); }
+.field-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+.field-note b { color: var(--ink); }
 .agree { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin: 18px 0; }
 .agree input { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
 .agree details { margin-top: 6px; color: var(--muted); font-size: 13px; }

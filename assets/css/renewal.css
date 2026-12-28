@@ -69,6 +69,13 @@
   .has-story .hero-copy { padding: 56px 0 150px; }
   .story::after { background: linear-gradient(0deg, rgba(8,22,34,.8), rgba(8,22,34,.35) 60%, rgba(8,22,34,.5)); }
   .story-toggle { right: 20px; bottom: 60px; }
+  /* 휴대폰: 약통 라벨은 버튼 아래로, 뛰는 아이는 화면 안으로 */
+  .scene:nth-child(2) .bg { object-position: 82% 30%; }
+  .scene:nth-child(2) .mid { object-position: 87% 30%; }
+  .scene:nth-child(2) .fg { top: 12%; }
+  /* 휴대폰: 소화기를 줄여 오른쪽 벽에 걸고, 가족은 왼쪽에 보이게 */
+  .scene:nth-child(5) .bg { object-position: 81% 30%; }
+  .scene:nth-child(5) .fg { object-position: 100% 30%; scale: .62; transform-origin: 100% 112%; }
 }
 @media (prefers-reduced-motion: reduce) { .ly { animation: none !important; transform: none; } }
 
