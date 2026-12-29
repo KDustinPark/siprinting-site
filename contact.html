@@ -10,13 +10,13 @@
 <meta property="og:site_name" content="승인프린팅">
 <meta property="og:title" content="견적 문의 · 오시는 길 | 승인프린팅">
 <meta property="og:description" content="승인프린팅 라벨 견적 문의. 평일 2시간 이내 회신을 목표로 합니다. 서울 영등포구 경인로82길 3-4 (문래동1가 센터플러스) / 070-8859-1617">
-<meta property="og:image" content="https://www.siprinting.kr/assets/img/factory/press-2.jpg">
+<meta property="og:image" content="https://www.siprinting.kr/assets/img/brand/og-image.jpg">
 <meta property="og:url" content="https://www.siprinting.kr/contact.html">
 <meta name="theme-color" content="#0070c0">
 <link rel="icon" type="image/png" href="assets/img/brand/favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/site.css?v=202612281523">
-<link rel="stylesheet" href="assets/css/renewal.css?v=202612281523">
+<link rel="stylesheet" href="assets/css/site.css?v=202612291110">
+<link rel="stylesheet" href="assets/css/renewal.css?v=202612291110">
 
 </head>
 <body data-page="contact">
@@ -61,7 +61,7 @@
     <div class="crumbs"><a href="index.html">홈</a> › 견적 문의</div>
     <span class="eyebrow">ESTIMATE REQUEST</span>
     <h1>견적 문의</h1>
-    <p>가장 최적의 견적으로 상담하겠습니다. 확인 후 빠르게 연락드리겠습니다.</p>
+    <p>최적의 견적으로 상담하겠습니다. 확인 후 빠르게 연락드리겠습니다.</p>
   </div>
 </div>
 
@@ -69,9 +69,9 @@
   <div class="wrap quote-wrap">
     <div>
       <div class="promise">
-        <b>평일 2시간 이내 회신</b>
-        견적 문의를 남겨주시면 평일 2시간 안에 답변드리는 것을 목표로 합니다.<br>
-        제품 출고는 신규 물량 발주 후 5~6일, 기존 물량 3~4일 정도 걸려요.
+        <b>평일 2시간 이내 회신 목표</b>
+        견적 문의를 남겨주시면 평일 2시간 이내에 회신드리는 것을 목표로 합니다.<br>
+        제품 출고는 신규 물량 발주 후 5~6일, 기존 물량 3~4일 정도 걸립니다.
       </div>
       <ul class="contact-list">
         <li><span>대표전화</span><a href="tel:07088591617">070-8859-1617</a></li>
@@ -83,7 +83,7 @@
 
     <form class="quote" id="quoteForm" novalidate>
       <div class="form-off" id="formOff" hidden>
-        현재 견적 양식은 <b>이메일 프로그램</b>을 통해 전송됩니다. 보내기를 누르면 작성한 내용이 담긴 메일 창이 열려요.
+        현재 견적 양식은 <b>이메일 프로그램</b>을 통해 전송됩니다. 보내기를 누르면 작성한 내용이 담긴 메일 창이 열립니다.
       </div>
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -92,6 +92,7 @@
         <div class="chips">
           <label><input type="radio" name="문의 구분" value="견적 문의" checked>견적 문의</label>
           <label><input type="radio" name="문의 구분" value="원단 샘플 신청">원단 샘플 신청</label>
+          <label><input type="radio" name="문의 구분" value="재주문">재주문</label>
         </div>
         <p class="field-note">원단 샘플은 <b>택배비 착불</b>로 보내드립니다.</p>
       </fieldset>
@@ -105,9 +106,44 @@
         <div class="field"><label for="f-tel">연락처 <span class="req">*</span></label><input id="f-tel" name="연락처" type="tel" required autocomplete="tel" placeholder="010-0000-0000"></div>
         <div class="field"><label for="f-email">이메일 <span class="req">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com"></div>
       </div>
+      <div class="field" data-for="sample" hidden><label for="f-addr">샘플 받으실 주소 <span class="req">*</span></label><input id="f-addr" name="샘플 받을 주소" type="text" required disabled autocomplete="street-address" placeholder="도로명 주소와 동·호수까지 적어주세요"></div>
 
       <p class="form-step">STEP 2 · 라벨 정보 <small style="color:var(--muted);font-weight:600;letter-spacing:0">(아는 만큼만 적어주세요)</small></p>
-      <fieldset class="field">
+      <fieldset class="field" data-for="quote">
+        <legend>어디까지 정해지셨나요?</legend>
+        <div class="chips">
+          <label><input type="radio" name="상담 방식" value="처음 만들어요" checked>처음 만들어요</label>
+          <label><input type="radio" name="상담 방식" value="사양을 알고 있어요">사양을 알고 있어요</label>
+        </div>
+        <p class="field-note">처음이시면 쉬운 질문만 드리고, 원단과 후가공은 상담하면서 제안해 드립니다.</p>
+      </fieldset>
+      <fieldset class="field" id="caseField" data-for="quote sample" hidden>
+        <legend>담아 둔 참고 사례</legend>
+        <ul class="case-list"></ul>
+        <input type="hidden" name="참고 사례">
+      </fieldset>
+      <div class="field" data-for="reorder" hidden><label for="f-item">재주문할 제품명 <span class="req">*</span></label><input id="f-item" name="재주문 제품명" type="text" required disabled placeholder="예) ○○ 앰플 라벨 (지난 주문 때 제품명)"></div>
+      <div class="field" data-for="reorder" hidden><label for="f-prev">이전 발주일 <small>(대략 적으셔도 됩니다)</small></label><input id="f-prev" name="이전 발주일" type="text" disabled placeholder="예) 2026년 9월"></div>
+      <fieldset class="field" data-for="reorder" hidden>
+        <legend>지난 주문과 같은가요? <span class="req">*</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="지난 주문과 비교" value="지난번과 같음" required disabled>지난번과 같음</label>
+          <label><input type="radio" name="지난 주문과 비교" value="변경 있음" required disabled>변경 있음</label>
+          <label><input type="radio" name="지난 주문과 비교" value="이전 사양 확인 필요" required disabled>이전 사양 확인 필요</label>
+        </div>
+      </fieldset>
+      <fieldset class="field" data-for="changed" hidden>
+        <legend>무엇이 바뀌나요? <small>(여러 개 선택 가능, 자세한 내용은 요청사항에 적어주세요)</small></legend>
+        <div class="chips">
+          <label><input type="checkbox" name="변경 항목" value="문구" disabled>문구</label>
+          <label><input type="checkbox" name="변경 항목" value="바코드" disabled>바코드</label>
+          <label><input type="checkbox" name="변경 항목" value="색상" disabled>색상</label>
+          <label><input type="checkbox" name="변경 항목" value="크기" disabled>크기</label>
+          <label><input type="checkbox" name="변경 항목" value="원단" disabled>원단</label>
+          <label><input type="checkbox" name="변경 항목" value="기타" disabled>기타</label>
+        </div>
+      </fieldset>
+      <fieldset class="field" data-for="quote sample">
         <legend>제품 종류</legend>
         <div class="chips">
           <label><input type="radio" name="제품 종류" value="의약품">의약품</label>
@@ -119,15 +155,30 @@
           <label><input type="radio" name="제품 종류" value="기타">기타</label>
         </div>
       </fieldset>
-      <div class="row">
-        <div class="field">
-          <label for="f-w">라벨 크기 <small>(mm)</small></label>
-          <div class="size-row"><input id="f-w" name="가로" type="number" inputmode="decimal" min="0" placeholder="가로" aria-label="가로 mm"><span>×</span><input name="세로" type="number" inputmode="decimal" min="0" placeholder="세로" aria-label="세로 mm"></div>
+      <fieldset class="field" data-for="simple">
+        <legend>어디에 붙이나요?</legend>
+        <div class="chips">
+          <label><input type="radio" name="붙이는 곳" value="유리병">유리병</label>
+          <label><input type="radio" name="붙이는 곳" value="플라스틱 용기">플라스틱 용기</label>
+          <label><input type="radio" name="붙이는 곳" value="파우치·봉투">파우치·봉투</label>
+          <label><input type="radio" name="붙이는 곳" value="종이 상자">종이 상자</label>
+          <label><input type="radio" name="붙이는 곳" value="기타">기타</label>
         </div>
-        <div class="field"><label for="f-qty">수량 <small>(매)</small></label><input id="f-qty" name="수량" type="text" inputmode="numeric" placeholder="예) 10,000"></div>
-      </div>
+      </fieldset>
+      <fieldset class="field" data-for="simple">
+        <legend>어떻게 붙이나요?</legend>
+        <div class="chips">
+          <label><input type="radio" name="붙이는 방법" value="손으로">손으로</label>
+          <label><input type="radio" name="붙이는 방법" value="기계로">기계로</label>
+          <label><input type="radio" name="붙이는 방법" value="아직 모르겠어요">아직 모르겠어요</label>
+        </div>
+      </fieldset>
       <div class="row">
-        <div class="field">
+        <div class="field" data-for="quote">
+          <label for="f-w">라벨 크기 <small>(mm)</small></label>
+          <div class="size-row"><input id="f-w" name="가로" type="number" inputmode="decimal" min="0" step="any" placeholder="가로" aria-label="가로 mm"><span>×</span><input name="세로" type="number" inputmode="decimal" min="0" step="any" placeholder="세로" aria-label="세로 mm"></div>
+        </div>
+        <div class="field" data-for="detail sample">
           <label for="f-mat">원단</label>
           <select id="f-mat" name="원단">
             <option>잘 모르겠어요 (추천 받기)</option>
@@ -136,9 +187,12 @@
             <option>은광 · 금광</option><option>감열지</option><option>기타</option>
           </select>
         </div>
-        <div class="field"><label for="f-date">희망 납기일 <small>(신규 5~6일 소요)</small></label><input id="f-date" name="희망 납기일" type="date"></div>
       </div>
-      <fieldset class="field">
+      <div class="row" data-for="quote reorder">
+        <div class="field"><label for="f-qty">수량 <small>(매)</small> <span class="req" data-for="reorder" hidden>*</span></label><input id="f-qty" name="수량" type="text" inputmode="numeric" placeholder="예) 10,000"></div>
+        <div class="field"><label for="f-date">희망 납기일 <small>(신규 5~6일 · 재주문 3~4일 소요)</small></label><input id="f-date" name="희망 납기일" type="date"></div>
+      </div>
+      <fieldset class="field" data-for="quote sample">
         <legend>사용 환경 <small>(여러 개 선택 가능)</small></legend>
         <div class="chips">
           <label><input type="checkbox" name="사용 환경" value="냉장·냉동">냉장·냉동</label>
@@ -149,7 +203,7 @@
           <label><input type="checkbox" name="사용 환경" value="잘 모르겠어요">잘 모르겠어요</label>
         </div>
       </fieldset>
-      <fieldset class="field">
+      <fieldset class="field" data-for="detail">
         <legend>후가공 <small>(여러 개 선택 가능)</small></legend>
         <div class="chips">
           <label><input type="checkbox" name="후가공" value="코팅">코팅</label>
@@ -159,17 +213,11 @@
           <label><input type="checkbox" name="후가공" value="잘 모르겠어요">잘 모르겠어요</label>
         </div>
       </fieldset>
-      <div class="row">
-        <div class="field">
-          <label for="f-form">납품 형태</label>
-          <select id="f-form" name="납품 형태"><option>잘 모르겠어요</option><option>롤(Roll)</option><option>낱장(평판)</option></select>
-        </div>
-        <div class="field">
-          <label for="f-type">주문 구분</label>
-          <select id="f-type" name="주문 구분"><option>신규 제작</option><option>기존 제품 재주문</option></select>
-        </div>
+      <div class="field" data-for="detail">
+        <label for="f-form">납품 형태</label>
+        <select id="f-form" name="납품 형태"><option>잘 모르겠어요</option><option>롤(Roll)</option><option>낱장(평판)</option></select>
       </div>
-      <div class="row">
+      <div class="row" data-for="roll">
         <div class="field">
           <label for="f-wind">롤 감김 방향 <small>(롤 납품 시)</small></label>
           <select id="f-wind" name="롤 감김 방향"><option>잘 모르겠어요</option><option>바깥감기 (인쇄면이 바깥)</option><option>안감기 (인쇄면이 안쪽)</option><option>기존 제품과 같게</option></select>
@@ -185,10 +233,10 @@
         <label for="f-msg">요청사항</label>
         <textarea id="f-msg" name="요청사항" placeholder="사용 환경(냉장·냉동, 물기, 기름 등), 참고할 제품, 궁금한 점을 자유롭게 적어주세요."></textarea>
       </div>
-      <div class="file-note"><b>디자인 파일이 있으신가요?</b><br>AI, PDF, JPG 파일을 <a href="mailto:pis325@siprinting.kr" style="color:var(--blue);font-weight:700">pis325@siprinting.kr</a> 로 보내주시면 함께 확인해 드려요. (메일 제목에 회사명을 적어주세요)</div>
+      <div class="file-note"><b>디자인 파일이 있으신가요?</b><br>AI, PDF, JPG 파일을 <a href="mailto:pis325@siprinting.kr" style="color:var(--blue);font-weight:700">pis325@siprinting.kr</a> 로 보내주시면 함께 확인해 드립니다. (메일 제목에 회사명을 적어주세요)<br>용량이 큰 파일은 <a href="https://only.webhard.co.kr/login" target="_blank" rel="noopener" style="color:var(--blue);font-weight:700">웹하드</a>에서 <b>게스트</b>를 선택하고 로그인해 올려주세요. (ID: SIP1611 · 접속KEY: 1611)</div>
 
-      <label class="agree"><input type="checkbox" name="개인정보 동의" value="동의" required><span>견적 상담을 위한 개인정보 수집·이용에 동의합니다. <span class="req">*</span>
-        <details><summary>자세히 보기</summary>수집 항목: 회사명, 담당자, 연락처, 이메일 / 이용 목적: 견적 상담 및 회신 / 보유 기간: 상담 완료 후 1년 / 처리 위탁 및 국외 이전: 문의 접수와 메일 전달을 위해 미국 Formspree, Inc.의 서비스를 이용하며, 보내기를 누르면 작성하신 내용이 인터넷을 통해 해당 업체로 전송됩니다. 동의하지 않으실 수 있으며, 이 경우 전화로 문의해 주세요.</details></span></label>
+      <label class="agree"><input type="checkbox" name="개인정보 동의" value="동의" required><span>견적·재주문 상담과 샘플 발송을 위한 개인정보 수집·이용에 동의합니다. <span class="req">*</span>
+        <details><summary>자세히 보기</summary>수집 항목: 회사명, 담당자, 연락처, 이메일, 주소(원단 샘플 신청 시) / 이용 목적: 견적·재주문 상담 및 회신, 원단 샘플 발송 / 보유 기간: 상담 완료 후 1년 / 처리 위탁 및 국외 이전: 문의 접수와 메일 전달을 위해 미국 Formspree, Inc.의 서비스를 이용하며, 보내기를 누르면 작성하신 내용이 인터넷을 통해 해당 업체로 전송됩니다. 동의하지 않으실 수 있으며, 이 경우 전화로 문의해 주세요.</details></span></label>
       <button class="btn btn-primary submit" type="submit">견적 요청 보내기</button>
       <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
     </form>
@@ -241,7 +289,7 @@
         <h4>ADDRESS</h4>
         <p>서울 영등포구 경인로82길 3-4 (문래동1가 센터플러스)</p>
         <p>사무실 310호 · 공장 302~304호</p>
-        <p class="webhard">웹하드(게스트) ID: SIP1611 · PW: 1611</p>
+        <p class="webhard"><a href="https://only.webhard.co.kr/login" target="_blank" rel="noopener">웹하드</a>(게스트) ID: SIP1611 · PW: 1611</p>
       </div>
     </div>
     <div class="copy">©2026 승인프린팅(주). All rights reserved.</div>
@@ -261,8 +309,8 @@
   <a class="q" href="contact.html">견적 문의</a>
 </div>
 
-<script src="assets/js/config.js?v=202612281523"></script>
+<script src="assets/js/config.js?v=202612291110"></script>
 
-<script src="assets/js/site.js?v=202612281523"></script>
+<script src="assets/js/site.js?v=202612291110"></script>
 </body>
 </html>

@@ -67,7 +67,9 @@
 .story-toggle:focus-visible { outline: 3px solid rgba(255,255,255,.6); outline-offset: 2px; }
 @media (max-width: 760px) {
   .has-story .hero-copy { padding: 56px 0 150px; }
-  .story::after { background: linear-gradient(0deg, rgba(8,22,34,.8), rgba(8,22,34,.35) 60%, rgba(8,22,34,.5)); }
+  .story::after { background: linear-gradient(0deg, rgba(8,22,34,.8), rgba(8,22,34,.62) 60%, rgba(8,22,34,.4)); }
+  .trust-item:nth-child(5) .ico { margin-bottom: 0; }
+  .trust-item:nth-child(5) .trust-label { margin-top: 0; }
   .story-toggle { right: 20px; bottom: 60px; }
   /* 휴대폰: 약통 라벨은 버튼 아래로, 뛰는 아이는 화면 안으로 */
   .scene:nth-child(2) .bg { object-position: 82% 30%; }
@@ -80,7 +82,7 @@
 @media (prefers-reduced-motion: reduce) { .ly { animation: none !important; transform: none; } }
 
 /* 제작 실적 브랜드 띠 */
-.brands { padding: 64px 0 8px; }
+.brands { padding: 0 0 88px; }
 .brands-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
 .brands-head h2 { margin: 0; font-size: 22px; }
 .brands-head p { margin: 0; color: var(--muted); font-size: 15px; }
