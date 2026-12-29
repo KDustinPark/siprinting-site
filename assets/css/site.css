@@ -184,6 +184,12 @@ section { padding: 96px 0; }
 /* 본문 */
 .prose { max-width: 820px; font-size: 17px; }
 .prose p { margin: 0 0 18px; }
+.policy h2 { margin: 44px 0 12px; font-size: 21px; color: var(--ink); }
+.policy h2:first-child { margin-top: 0; }
+.policy ul { margin: 0 0 18px; padding-left: 20px; }
+.policy li { margin-bottom: 6px; }
+.policy a, .agree details a { color: var(--blue); text-decoration: underline; }
+.policy-link { margin-left: 12px; font-weight: 700; color: #fff; }
 .lead { font-size: 22px; font-weight: 700; color: var(--ink); line-height: 1.5; margin: 0 0 24px; }
 .hl { background: linear-gradient(transparent 60%, rgba(0,160,224,.28) 60%); }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
